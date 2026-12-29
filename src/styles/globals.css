@@ -1,0 +1,356 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+@theme {
+  --font-sans: 'Poppins', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --color-cream: #FAF4EA;
+  --color-cobalt: #000096;
+  --color-cobalt-deep: #00006B;
+  --color-cocoa-dark: #26130C;
+  --color-cocoa-vignette: #1C0E18;
+  --color-powder-sky: #E3F0FF;
+  --color-sea-salt: #FBF8F3;
+  --color-cocoa-slate: #5C4A42;
+  --color-parchment-mist: #D8CEC4;
+  --color-caramel-molten: #D98B2B;
+  --color-amber-liquid: #FFB74A;
+  --color-caramel-ink: #9A5A0E;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-cream);
+    color: var(--color-ink-primary-light);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-cream);
+    overflow-x: clip;
+    min-height: 100dvh;
+  }
+
+  #root {
+    overflow-x: clip;
+    min-height: 100dvh;
+  }
+
+  /* Instrument Serif ships in 400 only — prevent synthetic browser faux-bold */
+  .font-serif {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-synthesis: none;
+  }
+
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Universal accessible keyboard focus indicators */
+  :where(button, a, input, [tabindex]):focus-visible {
+    outline: var(--focus-ring-width) solid var(--focus-ring-light);
+    outline-offset: var(--focus-ring-offset);
+  }
+
+  [data-surface-polarity="dark"] :where(button, a, input, [tabindex]):focus-visible {
+    outline-color: var(--focus-ring-dark);
+  }
+
+  [data-focus-ring="light"]:focus-visible {
+    outline-color: #FBF8F3 !important;
+  }
+}
+
+/* ==========================================================================
+   GLASSMORPHISM & ARCHITECTURAL SURFACES
+   ========================================================================== */
+.crumble-glass-dark {
+  background: var(--glass-dark-bg);
+  border: 1px solid var(--glass-dark-border);
+  border-radius: var(--radius-glass);
+  backdrop-filter: blur(var(--glass-blur)) saturate(125%);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(125%);
+  box-shadow: var(--shadow-glass-dark);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .crumble-glass-dark {
+    background: var(--glass-dark-bg-fallback);
+  }
+}
+
+.crumble-split-capsule {
+  background: var(--glass-split-capsule-bg);
+  border: 1px solid var(--glass-split-capsule-border);
+  backdrop-filter: blur(var(--glass-split-capsule-blur));
+  -webkit-backdrop-filter: blur(var(--glass-split-capsule-blur));
+}
+
+.crumble-ch3-backdrop {
+  background: radial-gradient(circle at 50% 50%, #341B11 0%, #26130C 64%);
+}
+
+.crumble-ch4-backdrop {
+  background: radial-gradient(circle at 50% 48%, #1C0E18 0%, #00006B 68%);
+}
+
+/* ==========================================================================
+   VIRTUAL SCROLL SPACER (RESPONSIVE HEIGHTS)
+   ========================================================================== */
+.scroll-spacer {
+  position: relative;
+  width: 100%;
+  height: calc(100dvh + 4200px);
+}
+
+@media (min-width: 768px) {
+  .scroll-spacer {
+    height: calc(100vh + 4800px);
+  }
+}
+
+@media (min-width: 1024px) {
+  .scroll-spacer {
+    height: calc(100vh + 5200px);
+  }
+}
+
+/* ==========================================================================
+   CH-01 MOUNT CHOREOGRAPHY (ANIM-03 & ANIM-04)
+   ========================================================================== */
+@keyframes crumble-mega-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, calc(-50% + 26px), 0) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, -50%, 0) scale(1);
+  }
+}
+
+@keyframes crumble-fade-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes crumble-line-reveal {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 102%, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes crumble-cue-bob {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, 4px, 0);
+  }
+}
+
+.anim-mega-mount {
+  animation: crumble-mega-rise 0.85s var(--ease-editorial) 0.06s both;
+}
+
+.anim-rise-1 {
+  animation: crumble-fade-rise 0.62s var(--ease-editorial) 0.10s both;
+}
+
+.anim-line-1 {
+  animation: crumble-line-reveal 0.68s var(--ease-editorial) 0.18s both;
+}
+
+.anim-line-2 {
+  animation: crumble-line-reveal 0.68s var(--ease-editorial) 0.26s both;
+}
+
+.anim-rise-telemetry {
+  animation: crumble-fade-rise 0.62s var(--ease-editorial) 0.30s both;
+}
+
+.anim-rise-cta {
+  animation: crumble-fade-rise 0.62s var(--ease-editorial) 0.36s both;
+}
+
+.anim-rise-cue {
+  animation: crumble-fade-rise 0.62s var(--ease-editorial) 0.44s both;
+}
+
+.anim-cue-bob {
+  animation: crumble-cue-bob 2.4s ease-in-out infinite;
+}
+
+/* ==========================================================================
+   CH-01 WHISPER-SOFT OVEN HEAT WISPS (ANIM-05)
+   ========================================================================== */
+@keyframes crumble-steam-drift-a {
+  0% {
+    opacity: 0;
+    transform: translate3d(-4px, 14px, 0) scaleX(0.92);
+  }
+  30% {
+    opacity: 0.26;
+  }
+  70% {
+    opacity: 0.19;
+    transform: translate3d(8px, -36px, 0) scaleX(1.08);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-3px, -62px, 0) scaleX(1.14);
+  }
+}
+
+@keyframes crumble-steam-drift-b {
+  0% {
+    opacity: 0;
+    transform: translate3d(5px, 12px, 0) scaleX(0.94);
+  }
+  28% {
+    opacity: 0.24;
+  }
+  68% {
+    opacity: 0.17;
+    transform: translate3d(-7px, -38px, 0) scaleX(1.1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(4px, -64px, 0) scaleX(1.15);
+  }
+}
+
+.steam-wisp-1 {
+  animation: crumble-steam-drift-a 5.4s ease-in-out -0.8s infinite;
+  transform-origin: 50% 100%;
+}
+
+.steam-wisp-2 {
+  animation: crumble-steam-drift-b 6.8s ease-in-out -2.6s infinite;
+  transform-origin: 50% 100%;
+}
+
+.steam-wisp-3 {
+  animation: crumble-steam-drift-a 6.1s ease-in-out -4.3s infinite;
+  transform-origin: 50% 100%;
+}
+
+[data-paused="true"] .steam-wisp-1,
+[data-paused="true"] .steam-wisp-2,
+[data-paused="true"] .steam-wisp-3 {
+  animation-play-state: paused;
+}
+
+/* ==========================================================================
+   CH-04 AMBIENT SEA-SALT MICRO-SHIMMER SPECKS (ANIM-09)
+   ========================================================================== */
+@keyframes crumble-salt-glint {
+  0%, 100% {
+    opacity: 0;
+    transform: translate3d(0, -4px, 0) scale(0.45);
+  }
+  45% {
+    opacity: 0.74;
+    transform: translate3d(0, 2px, 0) scale(1);
+  }
+  75% {
+    opacity: 0.28;
+    transform: translate3d(0, 6px, 0) scale(0.75);
+  }
+}
+
+.salt-glint {
+  animation: crumble-salt-glint var(--glint-dur, 3.4s) ease-in-out var(--glint-delay, 0s) infinite;
+  transform-origin: center;
+}
+
+[data-active="false"] .salt-glint {
+  animation-play-state: paused;
+}
+
+/* ==========================================================================
+   FINE-POINTER HOVER ISOLATION (NO STICKY TOUCH HOVER)
+   ========================================================================== */
+.crumble-hover-lift {
+  transition: transform var(--duration-hover) var(--ease-editorial),
+    background-color var(--duration-hover) var(--ease-editorial),
+    border-color var(--duration-hover) var(--ease-editorial),
+    box-shadow var(--duration-hover) var(--ease-editorial),
+    color var(--duration-hover) var(--ease-editorial);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .crumble-hover-lift:hover:not(:disabled) {
+    transform: translate3d(0, -1.5px, 0);
+  }
+
+  .crumble-card-hover:hover {
+    transform: translate3d(0, -2px, 0);
+    border-color: rgba(0, 0, 150, 0.30);
+    box-shadow: var(--shadow-subtle);
+  }
+
+  .crumble-wordmark-btn:hover .crumble-cookie-u {
+    transform: translate3d(0, -1px, 0);
+  }
+}
+
+.crumble-cookie-u {
+  transition: transform 180ms var(--ease-editorial);
+}
+
+.crumble-pressable:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.crumble-circle-pressable:active:not(:disabled) {
+  transform: scale(0.94);
+}
+
+/* ==========================================================================
+   REDUCED MOTION FULL COMPLIANCE
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .anim-mega-mount,
+  .anim-rise-1,
+  .anim-line-1,
+  .anim-line-2,
+  .anim-rise-telemetry,
+  .anim-rise-cta,
+  .anim-rise-cue,
+  .anim-cue-bob,
+  .steam-wisp-1,
+  .steam-wisp-2,
+  .steam-wisp-3,
+  .salt-glint {
+    animation: none !important;
+  }
+
+  .crumble-pressable:active:not(:disabled),
+  .crumble-circle-pressable:active:not(:disabled) {
+    transform: none !important;
+  }
+}
