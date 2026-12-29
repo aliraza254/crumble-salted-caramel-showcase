@@ -34,7 +34,7 @@ An interactive, scroll-scrubbed **WebGL chroma-key cinema experience** built as 
 ## Quick Start (Clone & Run Locally)
 
 ```bash
-git clone https://github.com/<your-username>/crumble-salted-caramel-showcase.git
+git clone https://github.com/aliraza254/crumble-salted-caramel-showcase.git
 cd crumble-salted-caramel-showcase
 npm install
 npm run dev
